@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart MD Center Manager - ระบบคู่มือจัดการศูนย์เครื่องมือแพทย์</title>
+  <!-- Load Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Local Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-emerald mode-light font-medium">
+
+  <!-- Sidebar Panel Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-container">
+        <!-- Hospital Medical Equipment Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+        </svg>
+      </div>
+      <div class="app-brand">
+        <span class="app-title">Smart MD Center</span>
+        <span class="app-subtitle">Hospital Guideline Portal</span>
+      </div>
+    </div>
+    
+    <nav class="sidebar-menu">
+      <div class="menu-section-label">หน้าหลักระบบ</div>
+      <a class="menu-item active" data-view="dashboard">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9"></rect>
+          <rect x="14" y="3" width="7" height="5"></rect>
+          <rect x="14" y="12" width="7" height="9"></rect>
+          <rect x="3" y="16" width="7" height="5"></rect>
+        </svg>
+        <span>แผงควบคุมระบบ (Dashboard)</span>
+      </a>
+
+      <div class="menu-section-label">ข้อมูลเนื้อหามาตรฐาน</div>
+      <a class="menu-item" data-view="guidelines">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>คู่มือฉบับเต็ม (Guidelines)</span>
+      </a>
+      <a class="menu-item" data-view="glossary">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>คำนิยามศัพท์ (Glossary)</span>
+      </a>
+
+      <div class="menu-section-label">เครื่องมือประเมินคุณภาพ</div>
+      <a class="menu-item" data-view="audit">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 11 12 14 22 4"></polyline>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span>ประเมินตนเอง (Audit Check)</span>
+        <span class="badge-count" id="sidebarAuditBadge">0%</span>
+      </a>
+      <a class="menu-item" data-view="docs">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+        <span>เอกสารที่ต้องจัดเตรียม (Records)</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Display Window -->
+  <main class="main-wrapper">
+    
+    <!-- Top Bar with Customize Controls -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="sidebarToggle" aria-label="Toggle Sidebar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="section-indicator" id="navIndicator">แผงควบคุมระบบ (Dashboard Hub)</div>
+      </div>
+      
+      <!-- Interactive Customizer Settings -->
+      <div class="controls-group">
+        <!-- Accent Color Theme Picker -->
+        <div class="control-item">
+          <span class="control-label">ชุดสีระบบ:</span>
+          <div class="color-picker">
+            <div class="color-swatch swatch-emerald active" title="ธีมเขียวการแพทย์ (Medical Emerald)"></div>
+            <div class="color-swatch swatch-ocean" title="ธีมฟ้าน้ำทะเลเพื่อความน่าเชื่อถือ (Ocean Trust)"></div>
+            <div class="color-swatch swatch-purple" title="ธีมม่วงอัญมณีพยาบาล (Amethyst Care)"></div>
+          </div>
+        </div>
+
+        <!-- Mode Display Switcher -->
+        <div class="control-item mode-control">
+          <span class="control-label">โหมดแสดงผล:</span>
+          <div class="btn-toggle-group">
+            <button class="mode-light-btn active">Light</button>
+            <button class="mode-warm-btn">Warm</button>
+            <button class="mode-dark-btn">Dark</button>
+          </div>
+        </div>
+
+        <!-- Typography Size Control -->
+        <div class="control-item">
+          <span class="control-label">ขนาดอักษร:</span>
+          <div class="btn-toggle-group">
+            <button class="font-small-btn">เล็ก</button>
+            <button class="font-medium-btn active">กลาง</button>
+            <button class="font-large-btn">ใหญ่</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Panel Body Scrollable -->
+    <div class="content-body">
+      
+      <!-- VIEW: DASHBOARD -->
+      <div class="view-panel active" id="dashboardView">
+        <!-- 4 Stats Summary Row Cards -->
+        <div class="dashboard-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="6 2 18 2 18 6 6 6"></polygon><rect x="3" y="6" width="18" height="16" rx="2"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-val" id="statTotalSections">0</span>
+              <span class="stat-lbl">โครงสร้างส่วนสำคัญ (Sections)</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 6v6l4 2"></path></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-val" id="statTotalChapters">0</span>
+              <span class="stat-lbl">จำนวนบทบัญญัติคู่มือ (Chapters)</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-val" id="statAuditProgress">0/0</span>
+              <span class="stat-lbl">ความคืบหน้าการประเมินตนเอง</span>
+            </div>
+            <div class="stat-progress-bar" id="barAudit"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-val" id="statRequiredDocs">0/0</span>
+              <span class="stat-lbl">เอกสารและบันทึกความพร้อม</span>
+            </div>
+            <div class="stat-progress-bar" id="barDocs"></div>
+          </div>
+        </div>
+
+        <!-- Main visual Row (Device life-cycle workflow & Compliance score gauge) -->
+        <div class="dashboard-row">
+          <!-- Column A: Device Life-cycle workflow simulator -->
+          <div class="dashboard-col-card">
+            <div class="card-header-row">
+              <h3 class="card-title-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span>จำลองขั้นตอนชีวิตเครื่องมือแพทย์ (Medical Device Lifecycle Flow)</span>
+              </h3>
+            </div>
+            
+            <div class="flow-diagram-container">
+              <!-- Horizontal Stepper Row -->
+              <div class="flow-steps-row">
+                <div class="flow-progress-line" id="flowProgressLine"></div>
+                <div class="flow-step-node active" data-step="0">
+                  <div class="flow-node-dot">1</div>
+                  <span class="flow-node-label">รับเข้า</span>
+                </div>
+                <div class="flow-step-node" data-step="1">
+                  <div class="flow-node-dot">2</div>
+                  <span class="flow-node-label">จัดเก็บ</span>
+                </div>
+                <div class="flow-step-node" data-step="2">
+                  <div class="flow-node-dot">3</div>
+                  <span class="flow-node-label">หมุนเวียน/ยืม</span>
+                </div>
+                <div class="flow-step-node" data-step="3">
+                  <div class="flow-node-dot">4</div>
+                  <span class="flow-node-label">ขนส่งส่งมอบ</span>
+                </div>
+                <div class="flow-step-node" data-step="4">
+                  <div class="flow-node-dot">5</div>
+                  <span class="flow-node-label">บำรุงรักษา</span>
+                </div>
+                <div class="flow-step-node" data-step="5">
+                  <div class="flow-node-dot">6</div>
+                  <span class="flow-node-label">จำหน่าย</span>
+                </div>
+              </div>
+              
+              <!-- Content Detail area for selected stage -->
+              <div class="flow-content-viewer" id="flowContentViewer">
+                <!-- Injected dynamically by app.js -->
+              </div>
+            </div>
+          </div>
+          
+          <!-- Column B: Circular compliance rate gauge -->
+          <div class="dashboard-col-card" style="display:flex; align-items:center; justify-content:center;">
+            <div class="compliance-circle-container">
+              <div class="card-title-lg" style="margin-bottom:8px; text-align:center;">เกณฑ์ความสอดคล้อง (Compliance Score)</div>
+              <div class="compliance-ring">
+                <svg>
+                  <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
+                  <circle class="ring-fill" id="dashRingFill" cx="80" cy="80" r="70"></circle>
+                </svg>
+                <div class="ring-percentage" id="dashRingPercent">0%</div>
+              </div>
+              <div class="compliance-status-text" id="dashComplianceStatus">กำลังวิเคราะห์ระบบ...</div>
+              <div class="compliance-hint" id="dashComplianceHint">กรุณาดำเนินการประเมินตนเองผ่านเมนูด้านซ้ายเพื่อคำนวณคะแนน</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick instructions card panel -->
+        <div class="dashboard-col-card" style="margin-bottom:32px; background:linear-gradient(135deg, var(--bg-card), var(--primary-alpha));">
+          <h3 class="card-title-lg" style="color:var(--primary); margin-bottom:16px;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            แนวทางการประเมินตามมาตรฐาน
+          </h3>
+          <p style="line-height:1.7; font-size:0.95rem; margin-bottom:12px;">
+            ระบบพอร์ทัลนี้ พัฒนาขึ้นโดยแปลงเนื้อหาจาก <strong>คู่มือการจัดการศูนย์เครื่องมือแพทย์ในโรงพยาบาล (กองวิศวกรรมการแพทย์)</strong> ให้คุณสามารถทำการประเมินสถานภาพความพร้อมของศูนย์เครื่องมือแพทย์ภายในโรงพยาบาลของคุณได้ด้วยตนเอง
+          </p>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-top:20px;">
+            <div style="padding:14px; background:var(--bg-card); border-radius:var(--radius-md); box-shadow:var(--shadow-sm);">
+              <strong style="color:var(--primary); display:block; margin-bottom:4px;">1. ประเมินตนเอง</strong>
+              คลิกเมนู <strong>"ประเมินตนเอง"</strong> และเลือกเช็คกล่องข้อความตามระบบที่ทำไว้แล้วของโรงพยาบาล
+            </div>
+            <div style="padding:14px; background:var(--bg-card); border-radius:var(--radius-md); box-shadow:var(--shadow-sm);">
+              <strong style="color:var(--primary); display:block; margin-bottom:4px;">2. ค้นหาเอกสาร</strong>
+              ระบบจะประมวลสถานภาพความพร้อมของเอกสารหลักฐาน และ SOP ที่จำเป็นในศูนย์ฯ ให้โดยอัตโนมัติ
+            </div>
+            <div style="padding:14px; background:var(--bg-card); border-radius:var(--radius-md); box-shadow:var(--shadow-sm);">
+              <strong style="color:var(--primary); display:block; margin-bottom:4px;">3. ค้นหาคำแนะนำ</strong>
+              อ่านเนื้อหาระเบียบปฏิบัติโดยละเอียด และพิมพ์ค้นหาคำสำคัญ หรือนิยามศัพท์สากลผ่านระบบได้ทันที
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- VIEW: GUIDELINES -->
+      <div class="view-panel" id="guidelinesView">
+        <!-- Interactive search/filter panel -->
+        <div class="search-filter-box">
+          <div class="search-wrapper">
+            <svg class="search-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" class="search-input" id="guidelineSearch" placeholder="พิมพ์เลขข้อ, คำค้นหา เช่น 'Ventilator', 'ความชื้น', 'Backup', 'SOP' เพื่อค้นหาข้อกำหนดและเอกสารแบบเรียลไทม์...">
+          </div>
+          
+          <div class="filter-tabs-row">
+            <div class="filter-chip active" data-sec="all">ทั้งหมด</div>
+            <div class="filter-chip" data-sec="sec1">บทนำและคำนิยาม (ส่วนที่ 1)</div>
+            <div class="filter-chip" data-sec="sec2">ระบบการจัดการและซอฟต์แวร์ (ส่วนที่ 2)</div>
+            <div class="filter-chip" data-sec="sec3">อำนาจหน้าที่และการทบทวน (ส่วนที่ 3)</div>
+            <div class="filter-chip" data-sec="sec4">บริหารทรัพยากรและสิ่งแวดล้อม (ส่วนที่ 4)</div>
+            <div class="filter-chip" data-sec="sec5">การรับเข้าและซ่อมบำรุงอุปกรณ์ (ส่วนที่ 5)</div>
+            <div class="filter-chip" data-sec="sec6">การเฝ้าระวังและการแก้ไข (ส่วนที่ 6)</div>
+          </div>
+        </div>
+        
+        <!-- Chapters dynamic results container -->
+        <div id="guidelineResultsContainer">
+          <!-- Injected dynamically by app.js -->
+        </div>
+      </div>
+      
+      <!-- VIEW: SELF-AUDIT CHECKLIST -->
+      <div class="view-panel" id="auditView">
+        <div class="dashboard-col-card" style="margin-bottom:24px; border-left: 5px solid var(--primary);">
+          <h3 class="flow-content-title" style="color:var(--primary); font-size:1.25rem;">ขั้นตอนประเมินระบบการจัดการศูนย์เครื่องมือแพทย์</h3>
+          <p style="font-size:0.95rem; color:var(--text-muted); margin-top:6px; line-height:1.6;">
+            เลือกติ๊กเลือกหัวข้อที่โรงพยาบาลของท่านจัดให้มีหรือได้ดำเนินการจริงในศูนย์เครื่องมือแพทย์ เพื่อวิเคราะห์ความสอดคล้องตามเกณฑ์และประมวลเอกสารที่จำเป็นโดยอัตโนมัติ ข้อมูลจะถูกบันทึกไว้ในเบราว์เซอร์ของคุณเสมอ
+          </p>
+        </div>
+        <div class="audit-container" id="auditChecklistContainer">
+          <!-- Injected dynamically by app.js -->
+        </div>
+      </div>
+      
+      <!-- VIEW: REQUIRED DOCUMENTS CHECKER -->
+      <div class="view-panel" id="docsView">
+        <div class="dashboard-col-card" style="margin-bottom:24px; border-left: 5px solid var(--primary);">
+          <h3 class="flow-content-title" style="color:var(--primary); font-size:1.25rem;">ตารางประเมินผลเอกสารและหลักฐานการปฏิบัติงาน</h3>
+          <p style="font-size:0.95rem; color:var(--text-muted); margin-top:6px; line-height:1.6;">
+            รายการเอกสารและแบบฟอร์มบันทึกข้อมูลที่คู่มือการจัดการกำหนดให้ต้องจัดทำ หากบทบัญญัติที่อ้างอิงผ่านการประเมินตนเองแล้ว เอกสารเหล่านั้นจะเปลี่ยนสถานะเป็น <strong style="color:var(--success)">"พร้อมใช้งาน"</strong> โดยอัตโนมัติ
+          </p>
+        </div>
+        <div class="dashboard-col-card" style="padding:0; overflow-x:auto;" id="requiredDocsContainer">
+          <!-- Injected dynamically by app.js -->
+        </div>
+      </div>
+      
+      <!-- VIEW: GLOSSARY DEFINITIONS -->
+      <div class="view-panel" id="glossaryView">
+        <div class="dashboard-col-card" style="margin-bottom:24px; border-left: 5px solid var(--primary);">
+          <h3 class="flow-content-title" style="color:var(--primary); font-size:1.25rem;">พจนานุกรมคำนิยามมาตรฐาน</h3>
+          <p style="font-size:0.95rem; color:var(--text-muted); margin-top:6px; line-height:1.6;">
+            รวบรวมคำนิยามศัพท์ทางกฎหมายและมาตรฐานสากล เช่น ISO 13485, GDPMD ด้านวิศวกรรมการแพทย์และการบริหารจัดการศูนย์เครื่องมือแพทย์ในโรงพยาบาล
+          </p>
+        </div>
+        <div class="glossary-grid" id="glossaryGridContainer">
+          <!-- Injected dynamically by app.js -->
+        </div>
+      </div>
+
+      <!-- App Footer / Credit Panel -->
+      <footer class="app-footer">
+        <div class="developer-credit">พัฒนาโดย นายธรรมรัฐ นพแก้ว</div>
+        <div>ระบบนำเสนอและประเมินผลแนวทางปฏิบัติศูนย์เครื่องมือแพทย์ในโรงพยาบาล</div>
+        <div>อ้างอิงคู่มือจัดการศูนย์เครื่องมือแพทย์ในโรงพยาบาล ฉบับ ปี 2562 กองวิศวกรรมการแพทย์ กรมสนับสนุนบริการสุขภาพ</div>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Data & Logic Injections -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
